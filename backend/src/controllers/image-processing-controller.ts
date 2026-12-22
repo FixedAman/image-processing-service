@@ -1,9 +1,9 @@
 import sharp from "sharp";
 import type { Request, Response } from "express";
-import cloudinary from "../config/cloudinary-config.js";
-import { error } from "node:console";
+
+import { uploadToCloudinary } from "../utils/uploadToCloudinary.js";
 const imageProcessingController = {
-  async imageResize(req: Request, res: Response) {
+  async imageProcessForUpload(req: Request, res: Response) {
     try {
       const processedBuffer = await sharp(req.file!.buffer)
         .resize(2000, 2000, {
@@ -13,25 +13,10 @@ const imageProcessingController = {
         .withMetadata()
         .jpeg({ quality: 80 })
         .toBuffer();
-      const cloudinaryResult = cloudinary.uploader
-        .upload_stream(
-          {
-            folder: "processed",
-          },
-          (error, result) => {
-            if (error) {
-              return res
-                .status(500)
-                .json({ error: "cloudinary upload failed" });
-            }
-            res.json({
-              message: "uploaded successfully and image processed",
-              url: result?.secure_url,
-              public_Id: result?.public_id,
-            });
-          },
-        )
-        .end(processedBuffer);
+      let result = await uploadToCloudinary(processedBuffer);
+      res
+        .status(201)
+        .json({ url: result?.secure_url, public_id: result?.public_id });
     } catch (error) {
       res.status(500).json({ error: "image processing failed" });
     }
