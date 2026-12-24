@@ -1,10 +1,10 @@
 import type { JwtPayload } from "jsonwebtoken";
 import type { CloudinaryStorage } from "multer-storage-cloudinary";
-
+export {};
 declare global {
   namespace Express {
     interface Request {
-      user?: string | JwtPayload;
+      user?: JwtPayload & { userId: string };
     }
   }
 }

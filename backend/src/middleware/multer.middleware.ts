@@ -1,16 +1,5 @@
 import multer from "multer";
 
-// storing data in cloudinary
-// const storage = new CloudinaryStorage({
-//   cloudinary: cloudinary,
-//   params: async (req, file) => {
-//     return {
-//       folder: "image-processing/original",
-//       format: "png",
-//     };
-//   },
-// });
-
 export const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
