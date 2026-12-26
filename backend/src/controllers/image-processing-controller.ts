@@ -1,11 +1,12 @@
 import sharp from "sharp";
 import type { Request, Response } from "express";
 import { uploadToCloudinary } from "../utils/uploadToCloudinary.js";
+import type { UploadOptions } from "../types/image.js";
 const imageProcessingController = {
   async imageProcessForUpload(req: Request, res: Response) {
     try {
       const userId : string  = req.user?.userId!;
-      const options  = {
+      const options : UploadOptions  = {
         userId ,
         type: "original",
       };
